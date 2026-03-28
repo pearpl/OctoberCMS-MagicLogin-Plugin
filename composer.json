@@ -1,0 +1,19 @@
+{
+    "name": "pear/magiclogin-plugin",
+    "type": "october-plugin",
+    "description": "Passwordless authentication for RainLab.User via magic links sent to email",
+    "version": "1.0.0",
+    "keywords": ["octobercms", "passwordless", "magic-link", "authentication", "login"],
+    "homepage": "https://pearinteractive.com",
+    "require": {
+        "composer/installers": "~1.0",
+        "rainlab/user-plugin": "^3.0"
+    },
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Pear Interactive",
+            "email": "hello@pear.pl"
+        }
+    ]
+}

@@ -1,0 +1,43 @@
+# ===================================
+#  Magic Login Settings
+# ===================================
+
+tabs:
+    fields:
+
+        # Token tab
+
+        token_lifetime:
+            label: pear.magiclogin::lang.settings.token_lifetime
+            commentAbove: pear.magiclogin::lang.settings.token_lifetime_comment
+            span: left
+            type: number
+            tab: pear.magiclogin::lang.settings.tab_token
+
+        _token_ruler:
+            type: ruler
+            tab: pear.magiclogin::lang.settings.tab_token
+
+        free_resends:
+            label: pear.magiclogin::lang.settings.free_resends
+            commentAbove: pear.magiclogin::lang.settings.free_resends_comment
+            span: left
+            type: number
+            tab: pear.magiclogin::lang.settings.tab_token
+
+        resend_cooldown:
+            label: pear.magiclogin::lang.settings.resend_cooldown
+            commentAbove: pear.magiclogin::lang.settings.resend_cooldown_comment
+            span: right
+            type: number
+            tab: pear.magiclogin::lang.settings.tab_token
+
+        # General tab
+
+        force_email_login:
+            label: pear.magiclogin::lang.settings.force_email_login
+            comment: pear.magiclogin::lang.settings.force_email_login_comment
+            span: full
+            type: switch
+            default: true
+            tab: pear.magiclogin::lang.settings.tab_general
