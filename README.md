@@ -126,6 +126,10 @@ It can be customized in **Settings → Mail → Mail Templates** in the backend.
 
 ## Changelog
 
+### 1.0.1
+
+- Fixed composer dependency: support RainLab.User v2 and v3.
+
 ### 1.0.0
 
 - Initialize plugin.
