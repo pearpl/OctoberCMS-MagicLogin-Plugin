@@ -1,20 +1,12 @@
 {% if __SELF__.showLinkSent %}
 
-    {# ============================================ #}
-    {# Step 2: Magic link sent — confirmation       #}
-    {# ============================================ #}
-    <div class="text-center">
-        <h1 class="h2 mb-3">{{ 'pear.magiclogin::lang.auth.link_sent_title'|_ }}</h1>
-        <p class="text-body-secondary mb-4">
-            {{ 'pear.magiclogin::lang.auth.link_sent_description'|_ }}
-        </p>
+    <div>
+        <h2>{{ 'pear.magiclogin::lang.auth.link_sent_title'|_ }}</h2>
+        <p>{{ 'pear.magiclogin::lang.auth.link_sent_description'|_ }}</p>
 
         <form method="post" data-request="onSendMagicLink" data-request-flash>
             <input type="hidden" name="email" value="{{ magicLinkEmail }}" />
-            <button
-                class="btn btn-outline-primary"
-                data-attach-loading
-                type="submit">
+            <button type="submit" data-attach-loading>
                 {{ 'pear.magiclogin::lang.auth.resend_link'|_ }}
             </button>
         </form>
@@ -22,34 +14,25 @@
 
 {% elseif magicLinkError is defined and magicLinkError %}
 
-    {# ============================================ #}
-    {# Token error (expired / invalid)              #}
-    {# ============================================ #}
-    <div class="text-center">
-        <div class="alert alert-danger mb-4">
-            {{ magicLinkError }}
-        </div>
+    <div>
+        <p><strong>{{ magicLinkError }}</strong></p>
 
-        <h1 class="h2 mb-3">{{ 'pear.magiclogin::lang.auth.form_title'|_ }}</h1>
-        <p class="text-body-secondary mb-3">{{ 'pear.magiclogin::lang.auth.form_description'|_ }}</p>
+        <h2>{{ 'pear.magiclogin::lang.auth.form_title'|_ }}</h2>
+        <p>{{ 'pear.magiclogin::lang.auth.form_description'|_ }}</p>
 
         <form method="post" data-request="onSendMagicLink" data-request-flash>
-            <div class="form-floating my-3">
+            <div>
+                <label for="inputEmail">{{ 'pear.magiclogin::lang.auth.email_label'|_ }}</label>
                 <input
                     name="email"
                     type="email"
-                    class="form-control"
                     id="inputEmail"
                     placeholder="name@example.com"
                     required
                 />
-                <label for="inputEmail">{{ 'pear.magiclogin::lang.auth.email_label'|_ }}</label>
             </div>
 
-            <button
-                class="btn btn-primary btn-lg w-100 py-2"
-                data-attach-loading
-                type="submit">
+            <button type="submit" data-attach-loading>
                 {{ 'pear.magiclogin::lang.auth.send_link_button'|_ }}
             </button>
         </form>
@@ -57,45 +40,34 @@
 
 {% else %}
 
-    {# ============================================ #}
-    {# Step 1: Email form                           #}
-    {# ============================================ #}
     <div>
-        <div class="text-center pb-3">
-            <h1 class="h2 mb-3">{{ 'pear.magiclogin::lang.auth.form_title'|_ }}</h1>
-            <p class="h5 fw-normal text-body-secondary">{{ 'pear.magiclogin::lang.auth.form_description'|_ }}</p>
-        </div>
+        <h2>{{ 'pear.magiclogin::lang.auth.form_title'|_ }}</h2>
+        <p>{{ 'pear.magiclogin::lang.auth.form_description'|_ }}</p>
 
         <form method="post" data-request="onSendMagicLink" data-request-flash>
-            <div class="form-floating my-3">
+            <div>
+                <label for="inputEmail">{{ 'pear.magiclogin::lang.auth.email_label'|_ }}</label>
                 <input
                     name="email"
                     type="email"
-                    class="form-control"
                     id="inputEmail"
                     placeholder="name@example.com"
                     required
                 />
-                <label for="inputEmail">{{ 'pear.magiclogin::lang.auth.email_label'|_ }}</label>
             </div>
 
-            <button
-                class="btn btn-primary btn-lg w-100 py-2"
-                data-attach-loading
-                type="submit">
+            <button type="submit" data-attach-loading>
                 {{ 'pear.magiclogin::lang.auth.send_link_button'|_ }}
             </button>
         </form>
 
         {% if __SELF__.canRegister %}
-            <div class="text-center">
-                <p class="mt-5 mb-1 text-body-secondary">
-                    {{ 'pear.magiclogin::lang.auth.new_user'|_ }}
-                    <a href="{{ 'account-register'|page }}">
-                        {{ 'pear.magiclogin::lang.auth.create_account'|_ }}
-                    </a>
-                </p>
-            </div>
+            <p>
+                {{ 'pear.magiclogin::lang.auth.new_user'|_ }}
+                <a href="{{ 'account-register'|page }}">
+                    {{ 'pear.magiclogin::lang.auth.create_account'|_ }}
+                </a>
+            </p>
         {% endif %}
     </div>
 

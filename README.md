@@ -126,6 +126,10 @@ It can be customized in **Settings → Mail → Mail Templates** in the backend.
 
 ## Changelog
 
+### 1.0.2
+
+- Component default partials are now CSS-framework agnostic (marketplace guideline 5.8).
+
 ### 1.0.1
 
 - Fixed composer dependency: support RainLab.User v2 and v3.

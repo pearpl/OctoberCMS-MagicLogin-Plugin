@@ -3,3 +3,5 @@
     - add_magic_token_columns_to_users.php
 1.0.1:
     - "Fixed composer dependency: support RainLab.User v2 and v3."
+1.0.2:
+    - "Component default partials are now CSS-framework agnostic (marketplace guideline 5.8)."

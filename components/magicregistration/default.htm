@@ -1,69 +1,54 @@
 {% if not __SELF__.canRegister %}
 
-    <div class="alert alert-info">
-        {{ 'pear.magiclogin::lang.registration.disabled'|_ }}
-    </div>
+    <p>{{ 'pear.magiclogin::lang.registration.disabled'|_ }}</p>
 
 {% else %}
 
     <div>
-        <div class="text-center pb-3">
-            <h1 class="h2 mb-3">{{ 'pear.magiclogin::lang.registration.title'|_ }}</h1>
-            <p class="h5 fw-normal text-body-secondary">{{ 'pear.magiclogin::lang.registration.description'|_ }}</p>
-        </div>
+        <h2>{{ 'pear.magiclogin::lang.registration.title'|_ }}</h2>
+        <p>{{ 'pear.magiclogin::lang.registration.description'|_ }}</p>
 
         <form method="post" data-request="onRegister" data-request-flash>
-            <div class="form-floating my-3">
+            <div>
+                <label for="inputFirstName">{{ 'pear.magiclogin::lang.registration.first_name'|_ }}</label>
                 <input
                     name="first_name"
                     type="text"
-                    class="form-control"
                     id="inputFirstName"
-                    placeholder="First name"
                     required
                 />
-                <label for="inputFirstName">{{ 'pear.magiclogin::lang.registration.first_name'|_ }}</label>
             </div>
 
-            <div class="form-floating my-3">
+            <div>
+                <label for="inputLastName">{{ 'pear.magiclogin::lang.registration.last_name'|_ }}</label>
                 <input
                     name="last_name"
                     type="text"
-                    class="form-control"
                     id="inputLastName"
-                    placeholder="Last name"
                 />
-                <label for="inputLastName">{{ 'pear.magiclogin::lang.registration.last_name'|_ }}</label>
             </div>
 
-            <div class="form-floating my-3">
+            <div>
+                <label for="inputEmail">{{ 'pear.magiclogin::lang.registration.email'|_ }}</label>
                 <input
                     name="email"
                     type="email"
-                    class="form-control"
                     id="inputEmail"
-                    placeholder="name@example.com"
                     required
                 />
-                <label for="inputEmail">{{ 'pear.magiclogin::lang.registration.email'|_ }}</label>
             </div>
 
-            <button
-                class="btn btn-primary btn-lg w-100 py-2"
-                data-attach-loading
-                type="submit">
+            <button type="submit" data-attach-loading>
                 {{ 'pear.magiclogin::lang.registration.submit'|_ }}
             </button>
         </form>
 
-        <div class="text-center">
-            <p class="mt-5 mb-1 text-body-secondary">
-                {{ 'pear.magiclogin::lang.registration.already_have_account'|_ }}
-                <a href="{{ 'account-login'|page }}">
-                    {{ 'pear.magiclogin::lang.registration.sign_in'|_ }}
-                </a>
-            </p>
-        </div>
+        <p>
+            {{ 'pear.magiclogin::lang.registration.already_have_account'|_ }}
+            <a href="{{ 'account-login'|page }}">
+                {{ 'pear.magiclogin::lang.registration.sign_in'|_ }}
+            </a>
+        </p>
     </div>
 
 {% endif %}
